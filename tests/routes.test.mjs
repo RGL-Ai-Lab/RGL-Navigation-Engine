@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateRoutes,parentOf,isBackSwipe} from "../navigation.mjs";
+const r=[{id:"start"},{id:"system",parent:"start"},{id:"backup",parent:"system"},{id:"social",parent:"start"}];
+test("correct parent",()=>assert.equal(parentOf(validateRoutes(r,"start"),"backup","start"),"system"));
+test("start has no parent",()=>assert.equal(parentOf(validateRoutes(r,"start"),"start","start"),null));
+test("duplicate rejected",()=>assert.throws(()=>validateRoutes([...r,r[0]],"start")));
+test("unknown parent rejected",()=>assert.throws(()=>validateRoutes([{id:"start",parent:"other"}],"start")));
+test("cycle rejected",()=>assert.throws(()=>validateRoutes([{id:"start",parent:"start"}],"start")));
+test("right swipe",()=>assert.equal(isBackSwipe(100,10,200),true));
+test("vertical movement",()=>assert.equal(isBackSwipe(100,100,200),false));
+test("short or slow movement",()=>{assert.equal(isBackSwipe(30,0,200),false);assert.equal(isBackSwipe(100,0,1200),false)});

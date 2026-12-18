@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RGL Navigation Engine demo</title><link rel="stylesheet" href="style.css"><script type="module" src="demo.mjs"></script></head><body>
+<header><p>RGL OPEN SOURCE / UI</p><h1>Navigation Engine</h1><nav><a data-route-link href="#start">Home</a><a data-route-link href="#system">System</a><a data-route-link href="#social">Social</a></nav></header>
+<main id="shell">
+<section data-route id="start"><h2>One view. No overlapping pages.</h2><p>Choose a section. Swipe right from the left-hand area to go back.</p><div class="grid"><a class="tile" href="#system">System <span>›</span></a><a class="tile" href="#social">Social <span>›</span></a></div></section>
+<section data-route id="system" data-parent="start"><a data-back href="#start">‹ Home</a><h2>System</h2><a class="tile" href="#backup">Backup <span>›</span></a></section>
+<section data-route id="backup" data-parent="system"><a data-back href="#system">‹ System</a><h2>Backup</h2><p>Swipe returns to System, even when opened directly.</p><label>Form field (swipe ignored)<input type="text"></label></section>
+<section data-route id="social" data-parent="start"><a data-back href="#start">‹ Home</a><h2>Social</h2><a class="tile" href="#stats">Statistics <span>›</span></a></section>
+<section data-route id="stats" data-parent="social"><a data-back href="#social">‹ Social</a><h2>Statistics</h2><p>Back returns to the Social section.</p></section>
+</main><footer>Progressive enhancement · Native anchor fallback · No telemetry</footer></body></html>
